@@ -57,41 +57,64 @@ footer{border-top:1px solid var(--line);background:var(--bg2);color:var(--muted)
 footer .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:18px;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
 footer img{width:26px;height:26px;object-fit:contain}
 footer .sp{flex:1}
+.top .wrap{flex-wrap:wrap}.top .wrap>div{flex:1;min-width:200px}.lg{padding:6px 10px;font-size:13px}.top h1 .ti{color:var(--text)}
 .hide{display:none}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
 <img src="logo.png" alt="Stellio">
-<div><h1><span>Stellio</span> · Profils de couleur</h1>
-<p class="sub">Des couleurs à fabriquer avec des filaments du commerce, partagées par la communauté. Domaine public (CC0).</p></div>
+<div><h1><span>Stellio</span> · <span class="ti" data-i18n="h1"></span></h1>
+<p class="sub" data-i18n="sub"></p></div>
+<select id="lang" class="lg" aria-label="Language"></select>
 </div></header>
 <main class="wrap">
 <section id="list">
-<div class="bar"><input id="q" type="search" placeholder="Rechercher une couleur, un auteur, un filament…" aria-label="Rechercher"><select id="mat" aria-label="Matière"><option value="">Toutes les matières</option></select></div>
+<div class="bar"><input id="q" type="search"><select id="mat"><option value=""></option></select></div>
 <div class="grid" id="grid"></div>
 <p class="m" id="empty"></p>
-<div class="help">Pour proposer le tien : plugin <b>Color lab</b> de Stellio → Mes recettes → Partager (aucun compte nécessaire). Chaque profil est vérifié avant publication. Prix, stocks et emplacements ne sont jamais envoyés.</div>
+<div class="help" data-i18n="help"></div>
 </section>
 <section id="view" class="hide"></section>
 </main>
 <footer><div class="wrap">
 <img src="logo.png" alt="">
-<span>Un projet <b>Stellio</b>, le gestionnaire de fichiers pour imprimantes 3D</span>
+<span data-i18n="foot"></span>
 <span class="sp"></span>
-<a href="https://github.com/stellio-app/stellio">Découvrir Stellio</a>
+<a href="https://github.com/stellio-app/stellio" data-i18n="link"></a>
 </div></footer>
 <script>
 var profiles=[],$=function(i){return document.getElementById(i)};
+var L={
+fr:{n:'Français',h1:'Profils de couleur',doc:'Profils de couleur Stellio',sub:'Des couleurs à fabriquer avec des filaments du commerce, partagées par la communauté. Domaine public (CC0).',ph:'Rechercher une couleur, un auteur, un filament…',all:'Toutes les matières',mat:'Matière',none:'Aucun profil pour le moment : sois le premier à partager le tien !',nores:'Aucun résultat.',unavail:'Liste indisponible pour le moment.',help:'Pour proposer le tien : plugin <b>Color lab</b> de Stellio → Mes recettes → Partager (aucun compte nécessaire). Chaque profil est vérifié avant publication. Prix, stocks et emplacements ne sont jamais envoyés.',foot:'Un projet <b>Stellio</b>, le gestionnaire de fichiers pour imprimantes 3D',link:'Découvrir Stellio',back:'← Tous les profils',by:'par',nozzle:'Buse',bed:'Plateau',dia:'Diamètre',dl:'Télécharger le JSON',cp:'Copier',cpd:'Copié',tip:'Dans Stellio : plugin <b>Color lab</b> → onglet <b>Communauté</b> → « Ajouter à mes recettes », ou <b>Mes recettes → Importer</b> et coller le JSON ci-dessous.'},
+en:{n:'English',h1:'Color profiles',doc:'Stellio color profiles',sub:'Colors to make with store-bought filaments, shared by the community. Public domain (CC0).',ph:'Search a color, an author, a filament…',all:'All materials',mat:'Material',none:'No profile yet: be the first to share yours!',nores:'No results.',unavail:'List unavailable right now.',help:'To submit yours: Stellio\'s <b>Color lab</b> plugin → My recipes → Share (no account needed). Every profile is checked before publication. Prices, stock and locations are never sent.',foot:'A <b>Stellio</b> project, the file manager for 3D printers',link:'Discover Stellio',back:'← All profiles',by:'by',nozzle:'Nozzle',bed:'Bed',dia:'Diameter',dl:'Download JSON',cp:'Copy',cpd:'Copied',tip:'In Stellio: <b>Color lab</b> plugin → <b>Community</b> tab → “Add to my recipes”, or <b>My recipes → Import</b> and paste the JSON below.'},
+de:{n:'Deutsch',h1:'Farbprofile',doc:'Stellio-Farbprofile',sub:'Farben zum Selbermischen mit handelsüblichen Filamenten, geteilt von der Community. Gemeinfrei (CC0).',ph:'Farbe, Autor oder Filament suchen…',all:'Alle Materialien',mat:'Material',none:'Noch kein Profil: Teile als Erster deins!',nores:'Keine Ergebnisse.',unavail:'Liste derzeit nicht verfügbar.',help:'So reichst du deins ein: Stellio-Plugin <b>Color lab</b> → My recipes → Share (kein Konto nötig). Jedes Profil wird vor der Veröffentlichung geprüft. Preise, Bestände und Lagerorte werden nie gesendet.',foot:'Ein <b>Stellio</b>-Projekt, der Dateimanager für 3D-Drucker',link:'Stellio entdecken',back:'← Alle Profile',by:'von',nozzle:'Düse',bed:'Druckbett',dia:'Durchmesser',dl:'JSON herunterladen',cp:'Kopieren',cpd:'Kopiert',tip:'In Stellio: Plugin <b>Color lab</b> → Tab <b>Community</b> → „Add to my recipes“, oder <b>My recipes → Import</b> und das JSON unten einfügen.'},
+es:{n:'Español',h1:'Perfiles de color',doc:'Perfiles de color de Stellio',sub:'Colores para fabricar con filamentos comerciales, compartidos por la comunidad. Dominio público (CC0).',ph:'Buscar un color, un autor, un filamento…',all:'Todos los materiales',mat:'Material',none:'Aún no hay perfiles: ¡sé el primero en compartir el tuyo!',nores:'Sin resultados.',unavail:'Lista no disponible por ahora.',help:'Para proponer el tuyo: plugin <b>Color lab</b> de Stellio → My recipes → Share (sin cuenta). Cada perfil se revisa antes de publicarse. Los precios, el stock y las ubicaciones nunca se envían.',foot:'Un proyecto <b>Stellio</b>, el gestor de archivos para impresoras 3D',link:'Descubrir Stellio',back:'← Todos los perfiles',by:'por',nozzle:'Boquilla',bed:'Cama',dia:'Diámetro',dl:'Descargar el JSON',cp:'Copiar',cpd:'Copiado',tip:'En Stellio: plugin <b>Color lab</b> → pestaña <b>Community</b> → «Add to my recipes», o <b>My recipes → Import</b> y pegue el JSON de abajo.'},
+pt:{n:'Português',h1:'Perfis de cor',doc:'Perfis de cor do Stellio',sub:'Cores para fabricar com filamentos comerciais, partilhadas pela comunidade. Domínio público (CC0).',ph:'Procurar uma cor, um autor, um filamento…',all:'Todos os materiais',mat:'Material',none:'Ainda não há perfis: seja o primeiro a partilhar o seu!',nores:'Sem resultados.',unavail:'Lista indisponível de momento.',help:'Para propor o seu: plugin <b>Color lab</b> do Stellio → My recipes → Share (sem conta). Cada perfil é verificado antes de ser publicado. Preços, stock e localizações nunca são enviados.',foot:'Um projeto <b>Stellio</b>, o gestor de ficheiros para impressoras 3D',link:'Descobrir o Stellio',back:'← Todos os perfis',by:'por',nozzle:'Bico',bed:'Mesa',dia:'Diâmetro',dl:'Transferir o JSON',cp:'Copiar',cpd:'Copiado',tip:'No Stellio: plugin <b>Color lab</b> → separador <b>Community</b> → «Add to my recipes», ou <b>My recipes → Import</b> e cole o JSON abaixo.'},
+it:{n:'Italiano',h1:'Profili colore',doc:'Profili colore di Stellio',sub:'Colori da realizzare con filamenti in commercio, condivisi dalla community. Pubblico dominio (CC0).',ph:'Cerca un colore, un autore, un filamento…',all:'Tutti i materiali',mat:'Materiale',none:'Ancora nessun profilo: siate i primi a condividere il vostro!',nores:'Nessun risultato.',unavail:'Elenco al momento non disponibile.',help:'Per proporre il vostro: plugin <b>Color lab</b> di Stellio → My recipes → Share (nessun account). Ogni profilo viene verificato prima della pubblicazione. Prezzi, stock e posizioni non vengono mai inviati.',foot:'Un progetto <b>Stellio</b>, il gestore di file per stampanti 3D',link:'Scopri Stellio',back:'← Tutti i profili',by:'di',nozzle:'Ugello',bed:'Piatto',dia:'Diametro',dl:'Scarica il JSON',cp:'Copia',cpd:'Copiato',tip:'In Stellio: plugin <b>Color lab</b> → scheda <b>Community</b> → «Add to my recipes», oppure <b>My recipes → Import</b> e incollate il JSON qui sotto.'},
+zh:{n:'中文',h1:'颜色配置',doc:'Stellio 颜色配置',sub:'用市售耗材调出的颜色，由社区分享。公共领域（CC0）。',ph:'搜索颜色、作者或耗材…',all:'所有材料',mat:'材料',none:'暂无配置：来做第一个分享的人吧！',nores:'没有结果。',unavail:'列表暂时不可用。',help:'想提交自己的配置：Stellio 的 <b>Color lab</b> 插件 → My recipes → Share（无需账号）。每个配置发布前都会经过审核。价格、库存和存放位置绝不会被发送。',foot:'<b>Stellio</b> 项目，3D 打印机的文件管理器',link:'了解 Stellio',back:'← 所有配置',by:'作者',nozzle:'喷嘴',bed:'热床',dia:'直径',dl:'下载 JSON',cp:'复制',cpd:'已复制',tip:'在 Stellio 中：<b>Color lab</b> 插件 → <b>Community</b> 标签 → “Add to my recipes”，或 <b>My recipes → Import</b> 并粘贴下方的 JSON。'},
+ja:{n:'日本語',h1:'カラープロファイル',doc:'Stellio カラープロファイル',sub:'市販のフィラメントで作れる色を、コミュニティが共有。パブリックドメイン（CC0）。',ph:'色・作者・フィラメントを検索…',all:'すべての素材',mat:'素材',none:'まだプロファイルがありません。最初に共有しましょう！',nores:'結果がありません。',unavail:'現在、一覧を表示できません。',help:'投稿するには：Stellio の <b>Color lab</b> プラグイン → My recipes → Share（アカウント不要）。すべてのプロファイルは公開前に確認されます。価格・在庫・保管場所は送信されません。',foot:'<b>Stellio</b> プロジェクト：3D プリンター向けファイルマネージャー',link:'Stellio を見る',back:'← すべてのプロファイル',by:'作者',nozzle:'ノズル',bed:'ベッド',dia:'直径',dl:'JSON をダウンロード',cp:'コピー',cpd:'コピーしました',tip:'Stellio で：<b>Color lab</b> プラグイン → <b>Community</b> タブ → “Add to my recipes”、または <b>My recipes → Import</b> で下の JSON を貼り付けます。'}
+};
+var lang='en';
+function pickLang(){var s='';try{s=localStorage.getItem('lang')||''}catch(e){}if(L[s])return s;var l=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||'en'];for(var i=0;i<l.length;i++){var c=String(l[i]).toLowerCase().slice(0,2);if(L[c])return c}return'en'}
+function t(k){return L[lang][k]}
+function applyLang(){
+ document.documentElement.lang=lang;document.title=t('doc');
+ var m=document.querySelector('meta[name=description]');if(m)m.setAttribute('content',t('sub'));
+ Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'),function(e){e.innerHTML=t(e.getAttribute('data-i18n'))});
+ $('q').placeholder=t('ph');$('q').setAttribute('aria-label',t('ph'));$('mat').setAttribute('aria-label',t('mat'));$('mat').options[0].text=t('all');
+ $('lang').value=lang;
+}
+
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function safeColor(c){return /^#[0-9A-Fa-f]{6}$/.test(c)?c:'#888888'}
 function mixBar(p){return'<div class="mixbar">'+p.mix.map(function(m){return'<div style="flex:'+(+m.pct||1)+';background:'+safeColor(m.color)+'"></div>'}).join('')+'</div>'}
-function card(p){return'<a class="card" href="#'+esc(p.id)+'"><div class="sw" style="background:'+safeColor(p.color)+'"></div><div class="in"><div class="nm">'+esc(p.name)+'</div><small>'+esc(p.material)+' · '+esc(p.color)+' · par '+esc(p.author)+'</small>'+mixBar(p)+'<small>'+p.mix.map(function(m){return esc(m.name)+' '+(+m.pct)+' %'}).join(' + ')+'</small></div></a>'}
+function card(p){return'<a class="card" href="#'+esc(p.id)+'"><div class="sw" style="background:'+safeColor(p.color)+'"></div><div class="in"><div class="nm">'+esc(p.name)+'</div><small>'+esc(p.material)+' · '+esc(p.color)+' · '+t('by')+' '+esc(p.author)+'</small>'+mixBar(p)+'<small>'+p.mix.map(function(m){return esc(m.name)+' '+(+m.pct)+' %'}).join(' + ')+'</small></div></a>'}
 function draw(){
  var q=$('q').value.trim().toLowerCase(),mat=$('mat').value;
  var l=profiles.filter(function(p){return(!mat||p.material===mat)&&(!q||(p.name+' '+p.author+' '+p.material+' '+p.note+' '+p.mix.map(function(m){return m.name+' '+m.brand}).join(' ')).toLowerCase().indexOf(q)>=0)});
  $('grid').innerHTML=l.map(card).join('');
- $('empty').textContent=l.length?'':(profiles.length?'Aucun résultat.':'Aucun profil pour le moment : sois le premier à partager le tien !');
+ $('empty').textContent=l.length?'':(profiles.length?t('nores'):t('none'));
 }
 function dl(name,text){var a=document.createElement('a');a.href='data:application/json;charset=utf-8,'+encodeURIComponent(text);a.download=name;document.body.appendChild(a);a.click();a.remove()}
 function show(id){
@@ -99,16 +122,16 @@ function show(id){
  if(!p){$('view').classList.add('hide');$('list').classList.remove('hide');return}
  var clean=Object.assign({},p);delete clean.added;delete clean.owner;
  var json=JSON.stringify({v:1,profiles:[clean]},null,2);
- var t=p.temps||{};
- $('view').innerHTML='<a class="back" href="#">← Tous les profils</a><div class="view"><div class="sw" style="background:'+safeColor(p.color)+'"></div><div class="in"><h2 style="margin:0">'+esc(p.name)+'</h2><p class="m">'+esc(p.color)+' · par '+esc(p.author)+(p.added?' · '+esc(p.added):'')+'</p>'+mixBar(p)+
+ var tp=p.temps||{};
+ $('view').innerHTML='<a class="back" href="#">'+t('back')+'</a><div class="view"><div class="sw" style="background:'+safeColor(p.color)+'"></div><div class="in"><h2 style="margin:0">'+esc(p.name)+'</h2><p class="m">'+esc(p.color)+' · '+t('by')+' '+esc(p.author)+(p.added?' · '+esc(p.added):'')+'</p>'+mixBar(p)+
  p.mix.map(function(m){return'<div class="row"><i class="dot" style="background:'+safeColor(m.color)+'"></i><span>'+esc(m.name)+(m.brand?' <small>('+esc(m.brand)+')</small>':'')+'</span><b style="margin-left:auto">'+(+m.pct)+' %</b></div>'}).join('')+
- '<div class="facts"><div><b>Matière</b>'+esc(p.material)+'</div><div><b>Buse</b>'+(t.nozzle?esc(t.nozzle)+' °C':'—')+'</div><div><b>Plateau</b>'+(t.bed!=null?esc(t.bed)+' °C':'—')+'</div><div><b>Diamètre</b>'+esc(p.diameter)+' mm</div></div>'+
+ '<div class="facts"><div><b>'+t('mat')+'</b>'+esc(p.material)+'</div><div><b>'+t('nozzle')+'</b>'+(tp.nozzle?esc(tp.nozzle)+' °C':'—')+'</div><div><b>'+t('bed')+'</b>'+(tp.bed!=null?esc(tp.bed)+' °C':'—')+'</div><div><b>'+t('dia')+'</b>'+esc(p.diameter)+' mm</div></div>'+
  (p.note?'<p>'+esc(p.note)+'</p>':'')+
- '<div class="row"><button class="p" id="dl">Télécharger le JSON</button><button id="cp">Copier</button></div>'+
- '<div class="tip">Dans Stellio : plugin <b>Color lab</b> → onglet <b>Communauté</b> → « Ajouter à mes recettes », ou <b>Mes recettes → Importer</b> et coller le JSON ci-dessous.</div><pre>'+esc(json)+'</pre></div></div>';
+ '<div class="row"><button class="p" id="dl">'+t('dl')+'</button><button id="cp">'+t('cp')+'</button></div>'+
+ '<div class="tip">'+t('tip')+'</div><pre>'+esc(json)+'</pre></div></div>';
  $('list').classList.add('hide');$('view').classList.remove('hide');
  $('dl').onclick=function(){dl(p.id+'.json',json)};
- $('cp').onclick=function(){var b=$('cp');function ok(){b.textContent='Copié'}try{navigator.clipboard.writeText(json).then(ok,function(){})}catch(e){}};
+ $('cp').onclick=function(){var b=$('cp');function ok(){b.textContent=t('cpd')}try{navigator.clipboard.writeText(json).then(ok,function(){})}catch(e){}};
  window.scrollTo(0,0);
 }
 function route(){var h=location.hash.replace('#','');if(h)show(h);else{$('view').classList.add('hide');$('list').classList.remove('hide')}}
@@ -117,7 +140,9 @@ fetch('index.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(f
  var mats=[];profiles.forEach(function(p){if(mats.indexOf(p.material)<0)mats.push(p.material)});mats.sort();
  $('mat').innerHTML+=mats.map(function(m){return'<option>'+esc(m)+'</option>'}).join('');
  draw();route();
-}).catch(function(){$('empty').textContent='Liste indisponible pour le moment.'});
+}).catch(function(){$('empty').textContent=t('unavail')});
+lang=pickLang();$('lang').innerHTML=Object.keys(L).map(function(k){return'<option value="'+k+'">'+L[k].n+'</option>'}).join('');applyLang();
+$('lang').onchange=function(){lang=this.value;try{localStorage.setItem('lang',lang)}catch(e){}applyLang();draw();route()};
 $('q').oninput=draw;$('mat').onchange=draw;window.onhashchange=route;
 </script>
 </body>

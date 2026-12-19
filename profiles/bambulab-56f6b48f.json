@@ -1,0 +1,29 @@
+{
+  "added": "2026-12-19",
+  "author": "Stelliobis",
+  "brand": "",
+  "color": "#23B147",
+  "diameter": 1.75,
+  "id": "56f6b48f8f10",
+  "material": "PLA",
+  "mix": [
+    {
+      "brand": "",
+      "color": "#1FA64A",
+      "material": "PLA",
+      "name": "Vert",
+      "pct": 90
+    },
+    {
+      "brand": "",
+      "color": "#39FF14",
+      "material": "PLA",
+      "name": "Vert fluo",
+      "pct": 10
+    }
+  ],
+  "name": "Bambulab",
+  "note": "",
+  "owner": "7fb78803ee71272b5d07d1a1298cd98977a250c15c7998d06ee92de4afb73624",
+  "v": 1
+}

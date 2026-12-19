@@ -1,4 +1,33 @@
 {
  "v": 1,
- "profiles": []
+ "profiles": [
+  {
+   "v": 1,
+   "name": "test melangeur",
+   "brand": "",
+   "material": "PLA",
+   "color": "#C4B3D3",
+   "diameter": 1.75,
+   "mix": [
+    {
+     "name": "Water Blue",
+     "brand": "",
+     "material": "PLA",
+     "color": "#7EC8E3",
+     "pct": 50
+    },
+    {
+     "name": "Rose",
+     "brand": "",
+     "material": "PLA",
+     "color": "#F49AC2",
+     "pct": 50
+    }
+   ],
+   "note": "ceci est un test",
+   "author": "moimeme",
+   "id": "00071c528ff1",
+   "added": "2026-12-19"
+  }
+ ]
 }

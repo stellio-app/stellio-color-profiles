@@ -1,0 +1,36 @@
+{
+  "added": "2026-12-19",
+  "author": "Stellio",
+  "brand": "",
+  "color": "#98DA13",
+  "diameter": 1.75,
+  "id": "e60038f9fd75",
+  "material": "PLA",
+  "mix": [
+    {
+      "brand": "",
+      "color": "#39FF14",
+      "material": "PLA",
+      "name": "Vert fluo",
+      "pct": 50
+    },
+    {
+      "brand": "",
+      "color": "#FFD60A",
+      "material": "PLA",
+      "name": "Jaune",
+      "pct": 30
+    },
+    {
+      "brand": "",
+      "color": "#1A1A1A",
+      "material": "PLA",
+      "name": "Noir",
+      "pct": 20
+    }
+  ],
+  "name": "Monster",
+  "note": "Monster Energy",
+  "owner": "0be7477ddb9edfe2748c4cf4611bcec6334c3f4c4f51ecfe9bd84cdd99ac2919",
+  "v": 1
+}

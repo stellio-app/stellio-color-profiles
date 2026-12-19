@@ -18,7 +18,7 @@ jobs:
       contains(github.event.issue.labels.*.name, 'profil-en-attente') &&
       !contains(github.event.issue.labels.*.name, 'publie') &&
       ((github.event.action == 'labeled' && github.event.label.name == 'approuve') ||
-       (github.event.action == 'opened' && vars.AUTO_APPROVE == 'true'))
+       (github.event.action == 'opened' && vars.MANUAL_APPROVE != 'true'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -26,6 +26,7 @@ jobs:
         id: traiter
         env:
           ISSUE_BODY: ${{ github.event.issue.body }}
+          MAX_PROFILES: ${{ vars.MAX_PROFILES }}
         run: |
           set +e
           python3 scripts/profiles.py issue > resultat.txt
@@ -50,7 +51,6 @@ jobs:
           RES: ${{ steps.traiter.outputs.resultat }}
         run: |
           if [ "$CODE" = "0" ]; then
-            gh issue comment "$NUM" --body "Profil publié, il apparaît sur le site dans quelques minutes. Merci !"
             gh issue edit "$NUM" --add-label publie --remove-label profil-en-attente
             gh issue close "$NUM" --reason completed
           else

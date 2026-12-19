@@ -73,7 +73,7 @@ function dl(name,text){var a=document.createElement('a');a.href='data:applicatio
 function show(id){
  var p=profiles.filter(function(x){return x.id===id})[0];
  if(!p){$('view').classList.add('hide');$('list').classList.remove('hide');return}
- var clean=Object.assign({},p);delete clean.added;
+ var clean=Object.assign({},p);delete clean.added;delete clean.owner;
  var json=JSON.stringify({v:1,profiles:[clean]},null,2);
  var t=p.temps||{};
  $('view').innerHTML='<p><a href="#">← Tous les profils</a></p><div class="view"><div class="sw" style="background:'+safeColor(p.color)+'"></div><div class="in"><h2 style="margin:0">'+esc(p.name)+'</h2><p class="m">'+esc(p.color)+' · par '+esc(p.author)+(p.added?' · '+esc(p.added):'')+'</p>'+mixBar(p)+

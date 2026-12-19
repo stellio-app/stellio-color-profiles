@@ -9,6 +9,8 @@ import sys
 HEX = re.compile(r'^#[0-9A-F]{6}$')
 MATERIAL = re.compile(r'^[A-Za-z0-9+\- ]{1,16}$')
 AUTHOR = re.compile(r'^[\w .\-]{2,24}$')
+OWNER = re.compile(r'^[0-9a-f]{64}$')
+PROFILE_ID = re.compile(r'^[0-9a-f]{12}$')
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -65,6 +67,9 @@ def clean_profile(data):
     nozzle, bed = num(temps.get('nozzle'), 150, 450), num(temps.get('bed'), 0, 150)
     if nozzle is not None or bed is not None:
         out['temps'] = {k: int(v) for k, v in (('nozzle', nozzle), ('bed', bed)) if v is not None}
+    owner = str(data.get('owner') or '').lower()
+    if OWNER.match(owner):
+        out['owner'] = owner
     key = json.dumps([out['name'].lower(), out['color'], [(p['color'], p['pct']) for p in mix]], separators=(',', ':'))
     out['id'] = hashlib.sha1(key.encode('utf-8')).hexdigest()[:12]
     return out
@@ -87,12 +92,15 @@ def extract_json(body):
         raise ValueError('JSON illisible') from exc
 
 
-def write_profile(profile, root=ROOT, today=None):
+def write_profile(profile, root=ROOT, today=None, limit=None):
     folder = os.path.join(root, 'profiles')
     os.makedirs(folder, exist_ok=True)
-    for fname in os.listdir(folder):
+    files = [f for f in os.listdir(folder) if f.endswith('.json')]
+    for fname in files:
         if fname.endswith(f"-{profile['id'][:8]}.json"):
             return fname, False
+    if limit is not None and len(files) >= limit:
+        raise ValueError('catalogue plein, réessaie plus tard')
     stored = dict(profile)
     stored['added'] = today or datetime.date.today().isoformat()
     fname = slug(profile) + '.json'
@@ -100,6 +108,26 @@ def write_profile(profile, root=ROOT, today=None):
         json.dump(stored, fh, ensure_ascii=False, indent=2, sort_keys=True)
         fh.write('\n')
     return fname, True
+
+
+def delete_profile(profile_id, root=ROOT):
+    if not PROFILE_ID.match(str(profile_id or '')):
+        raise ValueError('identifiant invalide')
+    folder = os.path.join(root, 'profiles')
+    removed = []
+    for fname in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
+        if not fname.endswith('.json'):
+            continue
+        path = os.path.join(folder, fname)
+        try:
+            with open(path, encoding='utf-8') as fh:
+                data = json.load(fh)
+        except (ValueError, OSError):
+            continue
+        if isinstance(data, dict) and data.get('id') == profile_id:
+            os.remove(path)
+            removed.append(fname)
+    return removed
 
 
 def build_index(root=ROOT):
@@ -137,14 +165,28 @@ def main(argv):
         body = os.environ.get('ISSUE_BODY', '')
         try:
             profile = clean_profile(extract_json(body))
-            fname, created = write_profile(profile)
+            fname, created = write_profile(profile, limit=int(os.environ.get('MAX_PROFILES') or 2000))
         except ValueError as exc:
             print(f'REFUSE {exc}')
             return 2
         count, errors = build_index()
         print(('CREE ' if created else 'EXISTE ') + fname)
         return 1 if errors else 0
-    print('usage: profiles.py build | issue')
+    if cmd == 'delete':
+        body = os.environ.get('ISSUE_BODY', '')
+        try:
+            target = extract_json(body)
+            removed = delete_profile(target.get('id') if isinstance(target, dict) else None)
+        except ValueError as exc:
+            print(f'REFUSE {exc}')
+            return 2
+        if not removed:
+            print('ABSENT profil introuvable')
+            return 3
+        count, errors = build_index()
+        print('SUPPRIME ' + ' '.join(removed))
+        return 1 if errors else 0
+    print('usage: profiles.py build | issue | delete')
     return 64
 
 

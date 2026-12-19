@@ -5,58 +5,82 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Profils de couleur Stellio</title>
 <meta name="description" content="Recettes de mélange de filaments partagées par la communauté Stellio.">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
-:root{--bg:#0f1218;--panel:#1a1e27;--line:#2a3040;--text:#e8ebf2;--muted:#8d96a8;--accent:#4ea1d3}
-@media (prefers-color-scheme:light){:root{--bg:#f4f6fa;--panel:#fff;--line:#d9dee8;--text:#1b2230;--muted:#5d6678;--accent:#1f78ad}}
+:root{--bg:#1a1d23;--bg2:#22262e;--card:#2d3240;--hover:#363c4a;--input:#1e2128;--text:#e8e9eb;--muted:#9ca0ab;--faint:#6b7280;--line:#363c4a;--accent:#4ea1d3;--accent-h:#6bb5e0;--glow:rgba(78,161,211,.25);--shadow:0 4px 20px rgba(0,0,0,.3);--r:8px;--rl:12px}
+@media (prefers-color-scheme:light){:root{--bg:#f4f6f8;--bg2:#fff;--card:#fff;--hover:#e2e6ea;--input:#fff;--text:#2b2f38;--muted:#5a5e68;--faint:#8c9099;--line:#d1d5db;--accent:#2f86b8;--accent-h:#256d97;--glow:rgba(47,134,184,.25);--shadow:0 4px 20px rgba(0,0,0,.06)}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-a{color:var(--accent)}
-header,main,footer{max-width:1080px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left))}
-header{padding-top:28px;padding-bottom:12px}
-h1{margin:0 0 4px;font-size:26px;letter-spacing:-.01em}
-.sub{margin:0;color:var(--muted)}
-.bar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
-input,select,button{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--accent);text-decoration:none;transition:color .2s}
+a:hover{color:var(--accent-h)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right));width:100%}
+.top{background:var(--bg2);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;padding-top:16px;padding-bottom:16px}
+.top img{width:44px;height:44px;object-fit:contain;flex:none}
+.top h1{margin:0;font-size:20px;font-weight:700;letter-spacing:-.01em}
+.top h1 span{color:var(--accent)}
+.sub{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+main{flex:1;padding-top:22px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 20px}
+input,select,button{font:inherit;color:var(--text);background:var(--input);border:1px solid var(--line);border-radius:var(--r);padding:9px 14px;outline:none;transition:all .2s ease}
 input{flex:1;min-width:200px}
-button{cursor:pointer}button.p{background:var(--accent);border-color:transparent;color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;padding-bottom:30px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;display:block}
-.card:hover{border-color:var(--accent)}
-.card .sw{height:90px}
-.card .in{padding:12px 14px}
-.nm{font-weight:650}
+input:focus,select:focus,button:focus-visible{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+button{cursor:pointer;background:var(--card)}
+button:hover{background:var(--hover)}
+button.p{background:var(--accent);border-color:transparent;color:#fff;font-weight:600}
+button.p:hover{background:var(--accent-h)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;padding-bottom:34px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rl);overflow:hidden;color:inherit;display:block;transition:all .2s ease}
+.card:hover{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow),var(--shadow);transform:translateY(-2px);color:inherit}
+.card .sw{height:96px}
+.card .in{padding:13px 15px 15px}
+.nm{font-weight:600}
 small,.m{color:var(--muted);font-size:13px}
-.mixbar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:8px 0}
-.view{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:30px}
+.mixbar{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:9px 0}
+.back{display:inline-block;margin-bottom:14px;font-weight:500}
+.view{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:34px;box-shadow:var(--shadow)}
 .view .sw{height:170px}
-.view .in{padding:20px 22px}
-.row{display:flex;gap:10px;align-items:center;margin:8px 0}
+.view .in{padding:22px 24px}
+.row{display:flex;gap:10px;align-items:center;margin:8px 0;flex-wrap:wrap}
 .dot{width:18px;height:18px;border-radius:5px;border:1px solid rgba(127,127,127,.5);flex:none}
-.facts{display:flex;gap:26px;flex-wrap:wrap;margin:14px 0}
-.facts div b{display:block;font-size:12px;color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:.06em}
-pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto;font-size:12px}
-.tip{background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:12px 14px;margin-top:16px}
-footer{padding-bottom:36px;color:var(--muted);font-size:13px}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin:16px 0}
+.facts div b{display:block;font-size:11.5px;color:var(--faint);font-weight:600;text-transform:uppercase;letter-spacing:.07em}
+pre{background:var(--input);border:1px solid var(--line);border-radius:var(--r);padding:12px;overflow:auto;font-size:12px}
+.tip{background:var(--input);border:1px dashed var(--line);border-radius:10px;padding:12px 15px;margin-top:16px;color:var(--muted)}
+.help{background:var(--bg2);border:1px solid var(--line);border-radius:var(--rl);padding:14px 18px;color:var(--muted);font-size:13.5px;margin-bottom:34px}
+.help b{color:var(--text)}
+footer{border-top:1px solid var(--line);background:var(--bg2);color:var(--muted);font-size:13px}
+footer .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:18px;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+footer img{width:26px;height:26px;object-fit:contain}
+footer .sp{flex:1}
 .hide{display:none}
 </style>
 </head>
 <body>
-<header>
-<h1>Profils de couleur Stellio</h1>
-<p class="sub">Des couleurs à fabriquer avec des filaments du commerce, partagées par la communauté. Domaine public (CC0).</p>
-</header>
-<main>
+<header class="top"><div class="wrap">
+<img src="logo.png" alt="Stellio">
+<div><h1><span>Stellio</span> · Profils de couleur</h1>
+<p class="sub">Des couleurs à fabriquer avec des filaments du commerce, partagées par la communauté. Domaine public (CC0).</p></div>
+</div></header>
+<main class="wrap">
 <section id="list">
 <div class="bar"><input id="q" type="search" placeholder="Rechercher une couleur, un auteur, un filament…" aria-label="Rechercher"><select id="mat" aria-label="Matière"><option value="">Toutes les matières</option></select></div>
 <div class="grid" id="grid"></div>
 <p class="m" id="empty"></p>
+<div class="help">Pour proposer le tien : plugin <b>Color lab</b> de Stellio → Mes recettes → Partager (aucun compte nécessaire). Chaque profil est vérifié avant publication. Prix, stocks et emplacements ne sont jamais envoyés.</div>
 </section>
 <section id="view" class="hide"></section>
 </main>
-<footer>
-<p>Pour proposer le tien : plugin <b>Color lab</b> de Stellio → Mes recettes → Partager (aucun compte nécessaire). Chaque profil est vérifié avant publication. Prix, stocks et emplacements ne sont jamais envoyés.</p>
-<p><a href="https://github.com/stellio-app/stellio-color-profiles">Dépôt GitHub</a> · <a href="index.json">index.json</a></p>
-</footer>
+<footer><div class="wrap">
+<img src="logo.png" alt="">
+<span>Un projet <b>Stellio</b>, le gestionnaire de fichiers pour imprimantes 3D</span>
+<span class="sp"></span>
+<a href="https://github.com/stellio-app/stellio">Découvrir Stellio</a>
+</div></footer>
 <script>
 var profiles=[],$=function(i){return document.getElementById(i)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -76,7 +100,7 @@ function show(id){
  var clean=Object.assign({},p);delete clean.added;delete clean.owner;
  var json=JSON.stringify({v:1,profiles:[clean]},null,2);
  var t=p.temps||{};
- $('view').innerHTML='<p><a href="#">← Tous les profils</a></p><div class="view"><div class="sw" style="background:'+safeColor(p.color)+'"></div><div class="in"><h2 style="margin:0">'+esc(p.name)+'</h2><p class="m">'+esc(p.color)+' · par '+esc(p.author)+(p.added?' · '+esc(p.added):'')+'</p>'+mixBar(p)+
+ $('view').innerHTML='<a class="back" href="#">← Tous les profils</a><div class="view"><div class="sw" style="background:'+safeColor(p.color)+'"></div><div class="in"><h2 style="margin:0">'+esc(p.name)+'</h2><p class="m">'+esc(p.color)+' · par '+esc(p.author)+(p.added?' · '+esc(p.added):'')+'</p>'+mixBar(p)+
  p.mix.map(function(m){return'<div class="row"><i class="dot" style="background:'+safeColor(m.color)+'"></i><span>'+esc(m.name)+(m.brand?' <small>('+esc(m.brand)+')</small>':'')+'</span><b style="margin-left:auto">'+(+m.pct)+' %</b></div>'}).join('')+
  '<div class="facts"><div><b>Matière</b>'+esc(p.material)+'</div><div><b>Buse</b>'+(t.nozzle?esc(t.nozzle)+' °C':'—')+'</div><div><b>Plateau</b>'+(t.bed!=null?esc(t.bed)+' °C':'—')+'</div><div><b>Diamètre</b>'+esc(p.diameter)+' mm</div></div>'+
  (p.note?'<p>'+esc(p.note)+'</p>':'')+

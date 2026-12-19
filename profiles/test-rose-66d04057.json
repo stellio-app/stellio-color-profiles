@@ -1,0 +1,28 @@
+{
+  "added": "2026-12-19",
+  "author": "test",
+  "brand": "",
+  "color": "#F3C9D6",
+  "diameter": 1.75,
+  "id": "66d04057c381",
+  "material": "PLA",
+  "mix": [
+    {
+      "brand": "",
+      "color": "#F2A7C3",
+      "material": "PLA",
+      "name": "Rose",
+      "pct": 60
+    },
+    {
+      "brand": "",
+      "color": "#F4F1EC",
+      "material": "PLA",
+      "name": "Blanc",
+      "pct": 40
+    }
+  ],
+  "name": "Test rose",
+  "note": "",
+  "v": 1
+}

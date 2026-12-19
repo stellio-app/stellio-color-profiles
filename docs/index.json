@@ -3,6 +3,34 @@
  "profiles": [
   {
    "v": 1,
+   "name": "Test rose",
+   "brand": "",
+   "material": "PLA",
+   "color": "#F3C9D6",
+   "diameter": 1.75,
+   "mix": [
+    {
+     "name": "Rose",
+     "brand": "",
+     "material": "PLA",
+     "color": "#F2A7C3",
+     "pct": 60
+    },
+    {
+     "name": "Blanc",
+     "brand": "",
+     "material": "PLA",
+     "color": "#F4F1EC",
+     "pct": 40
+    }
+   ],
+   "note": "",
+   "author": "test",
+   "id": "66d04057c381",
+   "added": "2026-12-19"
+  },
+  {
+   "v": 1,
    "name": "test melangeur",
    "brand": "",
    "material": "PLA",

@@ -1,0 +1,29 @@
+{
+  "added": "2026-12-19",
+  "author": "Stellio",
+  "brand": "",
+  "color": "#50A5D8",
+  "diameter": 1.75,
+  "id": "bec7c480b6a3",
+  "material": "PLA",
+  "mix": [
+    {
+      "brand": "",
+      "color": "#00AEEF",
+      "material": "PLA",
+      "name": "Cyan",
+      "pct": 70
+    },
+    {
+      "brand": "",
+      "color": "#8A8D8F",
+      "material": "PLA",
+      "name": "Gris",
+      "pct": 30
+    }
+  ],
+  "name": "Stellio",
+  "note": "",
+  "owner": "522c9a6a5b8a3e79e1398b36b55d496676a60287d07b98705c69d724a81824cf",
+  "v": 1
+}

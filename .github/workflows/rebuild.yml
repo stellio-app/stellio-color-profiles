@@ -1,0 +1,24 @@
+name: Reconstruire l'index
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'profiles/**'
+
+permissions:
+  contents: write
+
+jobs:
+  reconstruire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/profiles.py build
+      - name: Enregistrer
+        run: |
+          git config user.name "stellio-profils-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add index.json docs/index.json
+          git diff --cached --quiet || (git commit -m "Reconstruction de l'index" && git push)

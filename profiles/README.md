@@ -1,0 +1,1 @@
+Les profils publiés arrivent ici (un fichier JSON par profil), écrits par le workflow `moderate.yml`. Ne pas les éditer à la main sauf pour retirer un profil : supprimer le fichier puis lancer `python3 scripts/profiles.py build`.

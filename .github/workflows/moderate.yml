@@ -1,0 +1,60 @@
+name: Traiter un profil proposé
+
+on:
+  issues:
+    types: [opened, labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: profils
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    if: >-
+      contains(github.event.issue.labels.*.name, 'profil-en-attente') &&
+      !contains(github.event.issue.labels.*.name, 'publie') &&
+      ((github.event.action == 'labeled' && github.event.label.name == 'approuve') ||
+       (github.event.action == 'opened' && vars.AUTO_APPROVE == 'true'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Valider et écrire le profil
+        id: traiter
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          set +e
+          python3 scripts/profiles.py issue > resultat.txt
+          code=$?
+          cat resultat.txt
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "resultat=$(head -n1 resultat.txt)" >> "$GITHUB_OUTPUT"
+          exit 0
+      - name: Enregistrer
+        if: steps.traiter.outputs.code == '0'
+        run: |
+          git config user.name "stellio-profils-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add profiles index.json docs/index.json
+          git diff --cached --quiet || git commit -m "Profil publié (issue #${{ github.event.issue.number }})"
+          git push
+      - name: Répondre
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUM: ${{ github.event.issue.number }}
+          CODE: ${{ steps.traiter.outputs.code }}
+          RES: ${{ steps.traiter.outputs.resultat }}
+        run: |
+          if [ "$CODE" = "0" ]; then
+            gh issue comment "$NUM" --body "Profil publié, il apparaît sur le site dans quelques minutes. Merci !"
+            gh issue edit "$NUM" --add-label publie --remove-label profil-en-attente
+            gh issue close "$NUM" --reason completed
+          else
+            gh issue comment "$NUM" --body "Profil refusé automatiquement : ${RES#REFUSE }"
+            gh issue edit "$NUM" --add-label refuse --remove-label profil-en-attente
+            gh issue close "$NUM" --reason "not planned"
+          fi

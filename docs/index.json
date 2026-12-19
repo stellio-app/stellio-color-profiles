@@ -1,41 +1,4 @@
 {
  "v": 1,
- "profiles": [
-  {
-   "v": 1,
-   "name": "Monster",
-   "brand": "",
-   "material": "PLA",
-   "color": "#98DA13",
-   "diameter": 1.75,
-   "mix": [
-    {
-     "name": "Vert fluo",
-     "brand": "",
-     "material": "PLA",
-     "color": "#39FF14",
-     "pct": 50
-    },
-    {
-     "name": "Jaune",
-     "brand": "",
-     "material": "PLA",
-     "color": "#FFD60A",
-     "pct": 30
-    },
-    {
-     "name": "Noir",
-     "brand": "",
-     "material": "PLA",
-     "color": "#1A1A1A",
-     "pct": 20
-    }
-   ],
-   "note": "Monster Energy",
-   "author": "Stellio",
-   "owner": "0be7477ddb9edfe2748c4cf4611bcec6334c3f4c4f51ecfe9bd84cdd99ac2919",
-   "id": "e60038f9fd75",
-   "added": "2026-12-19"
-  }
- ]
+ "profiles": []
 }

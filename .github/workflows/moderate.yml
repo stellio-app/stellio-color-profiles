@@ -8,12 +8,11 @@ permissions:
   contents: write
   issues: write
 
-concurrency:
-  group: profils
-  cancel-in-progress: false
-
 jobs:
   publier:
+    concurrency:
+      group: profils
+      cancel-in-progress: false
     if: >-
       contains(github.event.issue.labels.*.name, 'profil-en-attente') &&
       !contains(github.event.issue.labels.*.name, 'publie') &&
@@ -42,7 +41,15 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add profiles index.json docs/index.json
           git diff --cached --quiet || git commit -m "Profil publié (issue #${{ github.event.issue.number }})"
-          git push
+          for i in 1 2 3 4 5; do
+            git push && exit 0
+            git pull --rebase -X theirs -q || git rebase --abort
+            python3 scripts/profiles.py build
+            git add index.json docs/index.json
+            git diff --cached --quiet || git commit -q --amend --no-edit
+            sleep 4
+          done
+          exit 1
       - name: Répondre
         env:
           GH_TOKEN: ${{ github.token }}

@@ -36,6 +36,39 @@
   },
   {
    "v": 1,
+   "name": "orange",
+   "brand": "ariane",
+   "material": "PLA",
+   "color": "#E5B5B5",
+   "diameter": 1.75,
+   "mix": [
+    {
+     "name": "PLA Rouge",
+     "brand": "",
+     "material": "PLA",
+     "color": "#D32F2F",
+     "pct": 50
+    },
+    {
+     "name": "PLA Blanc",
+     "brand": "",
+     "material": "PLA",
+     "color": "#F5F5F5",
+     "pct": 50
+    }
+   ],
+   "note": "rose",
+   "author": "stellio",
+   "temps": {
+    "nozzle": 210,
+    "bed": 55
+   },
+   "owner": "c4e4b883516318dce46efcee9ad635f3adb3f568fbed2533dec19e4793507738",
+   "id": "481129d3e713",
+   "added": "2026-12-20"
+  },
+  {
+   "v": 1,
    "name": "Monster",
    "brand": "",
    "material": "PLA",

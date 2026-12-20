@@ -1,0 +1,33 @@
+{
+  "added": "2026-12-20",
+  "author": "stellio",
+  "brand": "ariane",
+  "color": "#E5B5B5",
+  "diameter": 1.75,
+  "id": "481129d3e713",
+  "material": "PLA",
+  "mix": [
+    {
+      "brand": "",
+      "color": "#D32F2F",
+      "material": "PLA",
+      "name": "PLA Rouge",
+      "pct": 50
+    },
+    {
+      "brand": "",
+      "color": "#F5F5F5",
+      "material": "PLA",
+      "name": "PLA Blanc",
+      "pct": 50
+    }
+  ],
+  "name": "orange",
+  "note": "rose",
+  "owner": "c4e4b883516318dce46efcee9ad635f3adb3f568fbed2533dec19e4793507738",
+  "temps": {
+    "bed": 55,
+    "nozzle": 210
+  },
+  "v": 1
+}
